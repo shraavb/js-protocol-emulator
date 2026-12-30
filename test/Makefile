@@ -6,7 +6,10 @@ SIM ?= icarus
 FST ?= -fst # Use more efficient FST format
 TOPLEVEL_LANG ?= verilog
 SRC_DIR = $(PWD)/../src
-PROJECT_SOURCES = project.v
+PROJECT_SOURCES = project.v pe_core.v fifo4.v host_spi.v sram_bb.v
+SRAM_MODEL = $(PWD)/sram_model/RM_IHPSG13_1P_64x16_c2.v $(PWD)/sram_model/RM_IHPSG13_1P_core_behavioral.v
+VERILOG_SOURCES += $(SRAM_MODEL)
+COMPILE_ARGS += -DFUNCTIONAL -DSIM
 
 ifneq ($(GATES),yes)
 
