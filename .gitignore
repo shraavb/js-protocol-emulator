@@ -11,3 +11,11 @@ test/sim_build
 test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
+
+# personal notes, not for the public repo
+docs/full_custom_walkthrough.md
+docs/learning_path.md
+
+# macOS metadata (exFAT/AppleDouble) and Python caches
+._*
+__pycache__/
