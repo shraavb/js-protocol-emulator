@@ -49,9 +49,13 @@ connect_debug_port u_ila_0/probe1 [bits dbg_ctl 8]
 if {[catch {
     set pcs {}
     foreach c {0 1 2 3} {
-        set n [lsort -dictionary [get_nets -hier -quiet -regexp ".*u_dut/.*\\\[$c\\\]\\.u_core/pc_reg\\\[\\d+\\\]"]]
-        if {[llength $n] != 6} { error "core $c: found [llength $n] pc nets" }
-        set pcs [concat $pcs $n]
+        # Synthesis renames the flop output nets (pc_reg[0]_0, ...), so find the pc
+        # flip-flop CELLS (names are stable) and take the net on each one's Q pin.
+        set cells [lsort -dictionary [get_cells -hier -quiet -regexp ".*u_dut/g_core\\\[$c\\\]\\.u_core/pc_reg\\\[\\d+\\\]"]]
+        if {[llength $cells] != 6} { error "core $c: found [llength $cells] pc flops" }
+        foreach cell $cells {
+            lappend pcs [get_nets -of_objects [get_pins $cell/Q]]
+        }
     }
     create_debug_port u_ila_0 probe
     set_property port_width 24 [get_debug_ports u_ila_0/probe2]
